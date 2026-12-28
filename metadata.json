@@ -1,0 +1,6 @@
+{
+  "name": "EcoAssist AI",
+  "description": "Intelligent Environmental Awareness and Recommendation System powered by Gemini AI, featuring personalized eco-actions and UN Sustainable Development Goal mapping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

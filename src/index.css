@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f7f8f3;
+  --color-sidebar: #f0f3eb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2e9;
+  --color-line: #dce2d5;
+  --color-line-strong: #c8d1be;
+  --color-ink: #16221c;
+  --color-ink-muted: #4b5d52;
+  --color-ink-subtle: #64756a;
+  --color-forest: #1b4d3e;
+  --color-forest-hover: #143b2f;
+  --color-forest-soft: #e6eee8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbars for chat and sidebar */
+.eco-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.eco-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.eco-scroll::-webkit-scrollbar-thumb {
+  background: #cfd7c6;
+  border-radius: 9999px;
+}
+
+.eco-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b5c0a9;
+}
+
+@keyframes eco-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eco-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.animate-eco-in {
+  animation: eco-fade-up 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eco-typing-dot {
+  animation: eco-dot 1.2s ease-in-out infinite;
+}
+
+.eco-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.eco-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eco-in,
+  .eco-typing-dot {
+    animation: none;
+  }
+}
